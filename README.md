@@ -8,7 +8,7 @@
 
 ## 🚀 About
 
-Spring Boot 기반 **서버 개발**과 React 기반 **웹 프론트엔드**를 모두 다룹니다.
+Spring Boot 기반 **서버 개발**과 React 기반 **웹 프론트엔드**를 모두 다룹니다.   
 API 설계 · 인증/보안 · 관측 가능성(Observability) · CI/CD까지 서비스가 실제로 굴러가는 구간에 관심이 많습니다.
 
 ---
@@ -17,10 +17,10 @@ API 설계 · 인증/보안 · 관측 가능성(Observability) · CI/CD까지 �
 
 ### 🖼️ [ 잇, 사이 (ITSAI) ] 오프라인 포토부스 키오스크 웹 서비스
 
-**일정** : 2026.08 ~ 2026.09
-**기술 스택** : React 19, TypeScript 6, Vite 8, Tailwind CSS 4, TanStack Router, TossPayments SDK, html-to-image, qr-code-styling, Oxlint, pnpm, AWS Amplify
-**참여 인원** : 3인 (프론트엔드 1인)
-**서비스** : 오프라인 매장의 네컷사진 촬영부터 결제 · 프레임 제작 · 인쇄 · QR 다운로드까지 이어지는 키오스크 웹 서비스
+**일정** : 2026.08 ~ 2026.09   
+**기술 스택** : React 19, TypeScript 6, Vite 8, Tailwind CSS 4, TanStack Router, TossPayments SDK, html-to-image, qr-code-styling, Oxlint, pnpm, AWS Amplify   
+**참여 인원** : 3인 (프론트엔드 1인)   
+**서비스** : 오프라인 매장의 네컷사진 촬영부터 결제 · 프레임 제작 · 인쇄 · QR 다운로드까지 이어지는 키오스크 웹 서비스   
 **설계 기준** : 아이패드 키오스크(Safari/WebKit) 단일 디바이스 환경, 세션 기반 스텝 만료 처리 및 이미지 캡처 파이프라인 최적화
 
 - 키오스크(Safari/WebKit)에서 오프스크린 프레임 캡처 시 사진 · QR이 누락되고 배경만 렌더링되던 문제를, 캡처 컨테이너를 `-9999px` 이동 방식에서 뷰포트 원점 + `w-0 h-0 overflow-hidden` 방식으로 전환하고 고정 `setTimeout` 대기를 `document.fonts.ready` + 더블 `requestAnimationFrame` 조건 대기로 교체하여 해결, 인화 이미지 누락 현상 제거
@@ -36,16 +36,16 @@ API 설계 · 인증/보안 · 관측 가능성(Observability) · CI/CD까지 �
 
 ### 🎁 [ 투겟 (ToGet) ] 소셜 선물 펀딩 플랫폼 백엔드
 
-**일정** : 2026.06 ~ 2026.08
-**기술 스택** : Java 21, Spring Boot 4.1, Spring Security 7.1, Spring Data JPA, MySQL, AWS S3 (SDK v2), Docker, GitHub Actions, Nginx, Swagger(Springdoc), Prometheus, Grafana, Loki, Tempo
-**참여 인원** : 8인 (백엔드 4인)
-**서비스** : 받는 사람이 원하는 선물을 공유하면 친구들이 링크로 참여해 마음과 금액을 함께 모으는 선물 펀딩 서비스
+**일정** : 2026.06 ~ 2026.08   
+**기술 스택** : Java 21, Spring Boot 4.1, Spring Security 7.1, Spring Data JPA, MySQL, AWS S3 (SDK v2), Docker, GitHub Actions, Nginx, Swagger(Springdoc), Prometheus, Grafana, Loki, Tempo   
+**참여 인원** : 8인 (백엔드 4인)   
+**서비스** : 받는 사람이 원하는 선물을 공유하면 친구들이 링크로 참여해 마음과 금액을 함께 모으는 선물 펀딩 서비스   
 **설계 기준** : 데모데이 실사용 트래픽 대응, 100만 건 규모 부하 테스트 데이터셋 기반 성능 검증 및 3-Pillar Observability 체계 구축
 
 - 장애 발생 시 로그 · 메트릭 · 트레이스가 분리되어 원인 추적이 불가능하던 문제를 **Prometheus(메트릭) + Loki(로깅) + Tempo(분산 트레이싱)** 연동으로 해결, Logback MDC에 `traceId`/`spanId`를 주입하고 Grafana Derived Fields로 Logs ↔ Traces 상호 이동을 구성하여 **Metrics-Logs-Traces 3-Pillar Observability** 체계 확립
 - 부하 테스트를 위한 대량 데이터 확보가 불가능하던 문제를 `CommandLineRunner` + `JdbcTemplate` Batch Insert 기반 목 데이터 Runner로 해결, 인덱스 해시 및 다층 무작위 조합 알고리즘으로 **100만 건 무중복 데이터 주입**을 보장하고 `@Profile("mock-data")` + `mock-data.scale`로 스케일(1.0x / 0.1x / 0.01x) 동적 제어
 - 사용자가 계좌번호만 입력해도 은행을 자동 인식해야 하는 요구를 **KFTC 계좌 템플릿 및 Y-Code 과목코드 패턴 규칙 엔진(`BankDetector`)** 으로 구현하여 22개 금융기관 추론 API(`POST /api/v1/banks/detections`) 완성
-- 11~14자리 계좌 입력 시 프리픽스를 검증하지 않는 규칙 때문에 7~9개 은행이 동시 추천되던 오추천 현상을, 추론 규칙을 `List<DetectionRule>` 선언적 테이블로 구조화하고 **신뢰도(HIGH/LOW) 기반 필터링**을 도입하여 단일 은행 추론으로 정정, 정밀도 검증 테스트(`detectPrecisionTest`) 신설
+- 11-14자리 계좌 입력 시 프리픽스를 검증하지 않는 규칙 때문에 7-9개 은행이 동시 추천되던 오추천 현상을, 추론 규칙을 `List<DetectionRule>` 선언적 테이블로 구조화하고 **신뢰도(HIGH/LOW) 기반 필터링**을 도입하여 단일 은행 추론으로 정정, 정밀도 검증 테스트(`detectPrecisionTest`) 신설
 - 전역 예외 핸들러가 `Exception` 메시지를 그대로 응답에 노출하고 `DataIntegrityViolationException`을 무조건 409로 반환하던 보안 · 정확성 문제를, 내부 메시지 차단 및 유니크 제약 위반만 409로 분리하는 방식으로 개선하여 에러 응답 규격 표준화
 - 회원가입 진행 중(비회원 상태) S3 Presigned URL 발급이 401로 차단되던 문제를 `SecurityConfig` permitAll 등록과 `JwtAuthenticationFilter`의 토큰 예외 허용 경로 처리로 해결, 온보딩 중 프로필 이미지 업로드 정상화
 - 상품 카테고리 단일 선택 구조의 확장 한계를 `product_category` **N:M 매핑 엔티티**로 개편하고 `LEFT JOIN` 기반 카테고리 필터링 쿼리를 적용하여 다중 카테고리 및 인기 통계 정렬 지원
@@ -57,10 +57,10 @@ API 설계 · 인증/보안 · 관측 가능성(Observability) · CI/CD까지 �
 
 ### 🕸️ [ UMC Product Web ] 대학 연합 IT 동아리 리크루팅 · 데모데이 매칭 플랫폼
 
-**일정** : 2026.04 ~ 2026.08
-**기술 스택** : React 19, TypeScript, Vite, TanStack Query, TanStack Router, Zustand, React Hook Form, Zod, Tailwind CSS, shadcn/ui, dnd-kit, Motion, AWS Amplify
-**참여 인원** : 12인 (프론트엔드 4인)
-**서비스** : 모집 공고 등록부터 지원 · 서류/면접 평가 · 팀 매칭 · 활동 관리까지 리크루팅 전 과정을 하나로 연결하는 웹 플랫폼
+**일정** : 2026.04 ~ 2026.08   
+**기술 스택** : React 19, TypeScript, Vite, TanStack Query, TanStack Router, Zustand, React Hook Form, Zod, Tailwind CSS, shadcn/ui, dnd-kit, Motion, AWS Amplify   
+**참여 인원** : 12인 (프론트엔드 4인)   
+**서비스** : 모집 공고 등록부터 지원 · 서류/면접 평가 · 팀 매칭 · 활동 관리까지 리크루팅 전 과정을 하나로 연결하는 웹 플랫폼   
 **설계 기준** : 운영진 · Plan 챌린저 · 일반 챌린저 3중 역할 기반 권한 분기, 지부/학교 단위 멀티 테넌시 데이터 모델
 
 - 지부 목록이 프론트엔드 코드 전반에 상수로 하드코딩되어 신규 지부 추가 시마다 코드 수정이 필요하던 구조적 문제를, `GET /v1/chapters/with-schools` 기반 `useSchoolChapterMap` 훅으로 전환하고 `Chapter` 타입을 `string`으로 확장하여 **클라이언트 수정 없이 신규 지부가 동적 반영**되도록 개선
@@ -78,10 +78,10 @@ API 설계 · 인증/보안 · 관측 가능성(Observability) · CI/CD까지 �
 
 ### 🌳 [ 살아보니 ] 자취생 루틴 기록 & 커뮤니티 웹 서비스
 
-**일정** : 2025.12 ~ 2026.02
-**기술 스택** : React, TypeScript, Tailwind CSS, TanStack Query, Framer Motion, Axios, Vite, Vercel
-**참여 인원** : 8인 (프론트엔드 4인)
-**서비스** : 사소한 일상까지 루틴으로 기록하면 '루틴나무'에 열매가 맺히고, 통계와 친구 공유로 습관 형성을 돕는 모바일 웹 서비스
+**일정** : 2025.12 ~ 2026.02   
+**기술 스택** : React, TypeScript, Tailwind CSS, TanStack Query, Framer Motion, Axios, Vite, Vercel   
+**참여 인원** : 8인 (프론트엔드 4인)   
+**서비스** : 사소한 일상까지 루틴으로 기록하면 '루틴나무'에 열매가 맺히고, 통계와 친구 공유로 습관 형성을 돕는 모바일 웹 서비스   
 **설계 기준** : 모바일 웹 브라우저 전용 반응형 환경, 일간/주간/월간 통계 API 응답 시각화
 
 - 모바일 브라우저 접속 시 상하단 시스템 바 배경색이 페이지와 달라 몰입감이 저해되던 문제를 뷰포트 메타 태그 및 글로벌 CSS 통일 설정으로 해결하여 일관된 UI 제공
@@ -140,7 +140,6 @@ API 설계 · 인증/보안 · 관측 가능성(Observability) · CI/CD까지 �
 <h4> Database </h4>
 <div align="left">
   <img src="https://img.shields.io/badge/MySQL-4479A1.svg?style=for-the-badge&logo=mysql&logoColor=white" />&nbsp
-  <img src="https://img.shields.io/badge/PostgreSQL-4169E1.svg?style=for-the-badge&logo=postgresql&logoColor=white" />&nbsp
 </div>
 
 <h4> Infra & Observability </h4>
