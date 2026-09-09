@@ -4,14 +4,10 @@
 
 > 🐙 [GitHub](https://github.com/OCJune) · 📫 [cjbormk11@gmail.com](mailto:cjbormk11@gmail.com)
 
----
-
 ## 🚀 About
 
 Spring Boot 기반 **서버 개발**과 React 기반 **웹 프론트엔드**를 모두 다룹니다.   
 API 설계 · 인증/보안 · 관측 가능성(Observability) · CI/CD까지 서비스가 실제로 굴러가는 구간에 관심이 많습니다.
-
----
 
 ## 🛠 Projects
 
@@ -90,8 +86,6 @@ API 설계 · 인증/보안 · 관측 가능성(Observability) · CI/CD까지 �
 - 친구 검색 · 신청 · 수락 · 삭제 및 친구 루틴나무/아카이브 조회 API를 연동하고 라우팅을 구성하여 소셜 기능 완성
 - 루틴나무 메인 페이지 및 마이페이지 전체 퍼블리싱, Framer Motion 기반 인터랙션과 공용 모달(로그아웃 · 공개설정 · 차단해제 · 회원탈퇴) 컴포넌트 구현
 
----
-
 ## 🎓 Education
 
 **Dongguk University**
@@ -99,15 +93,11 @@ API 설계 · 인증/보안 · 관측 가능성(Observability) · CI/CD까지 �
 - **전공**: 컴퓨터공학전공
 - **기간**: 2021.03 ~ 2027.08 (학사 졸업 예정)
 
----
-
 ## 📚 Activities
 
 - **UMC (University MakeUs Challenge) 9th**: Web Challenger | _2025.09 ~ 2026.02_
 - **UMC (University MakeUs Challenge) 10th**: Spring Boot Challe nger | _2026.03 ~ 2026.08_
 - **UMC (University MakeUs Challenge) 10th**: Product Team Web Part | _2026.03 ~ 2026.08_
-
----
 
 ## 💻 Skills
 
@@ -153,8 +143,6 @@ API 설계 · 인증/보안 · 관측 가능성(Observability) · CI/CD까지 �
   <img src="https://img.shields.io/badge/Grafana-%23F46800.svg?style=for-the-badge&logo=grafana&logoColor=white" />&nbsp
   <img src="https://img.shields.io/badge/Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white" />&nbsp
 </div>
-
----
 
 <h2 align="left">👀 GitHub Stats 👀</h2>
 <div align="left">
