@@ -104,7 +104,7 @@ API 설계 · 인증/보안 · 관측 가능성(Observability) · CI/CD까지 �
 ## 📚 Activities
 
 - **UMC (University MakeUs Challenge) 9th**: Web Challenger | _2025.09 ~ 2026.02_
-- **UMC (University MakeUs Challenge) 10th**: Spring Boot Challe nger | _2026.03 ~ 2026.08_
+- **UMC (University MakeUs Challenge) 10th**: Spring Boot Challenger | _2026.03 ~ 2026.08_
 - **UMC (University MakeUs Challenge) 10th**: Product Team Web Part | _2026.03 ~ 2026.08_
 
 ---
