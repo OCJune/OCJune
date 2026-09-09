@@ -4,14 +4,18 @@
 
 > 🐙 [GitHub](https://github.com/OCJune) · 📫 [cjbormk11@gmail.com](mailto:cjbormk11@gmail.com)
 
+---
+
 ## 🚀 About
 
 Spring Boot 기반 **서버 개발**과 React 기반 **웹 프론트엔드**를 모두 다룹니다.   
 API 설계 · 인증/보안 · 관측 가능성(Observability) · CI/CD까지 서비스가 실제로 굴러가는 구간에 관심이 많습니다.
 
+---
+
 ## 🛠 Projects
 
-### 🖼️ [ 잇, 사이 (ITSAI) ] 오프라인 포토부스 키오스크 웹 서비스
+### 🖼️ [[ 잇, 사이 (ITSAI) ] 오프라인 포토부스 키오스크 웹 서비스](https://github.com/IITSAII/FE)
 
 **일정** : 2026.08 ~ 2026.09   
 **기술 스택** : React 19, TypeScript 6, Vite 8, Tailwind CSS 4, TanStack Router, TossPayments SDK, html-to-image, qr-code-styling, Oxlint, pnpm, AWS Amplify   
@@ -30,7 +34,7 @@ API 설계 · 인증/보안 · 관측 가능성(Observability) · CI/CD까지 �
 
 ---
 
-### 🎁 [ 투겟 (ToGet) ] 소셜 선물 펀딩 플랫폼 백엔드
+### 🎁 [[ 투겟 (ToGet) ] 소셜 선물 펀딩 플랫폼 백엔드](https://github.com/UMC-toget/BE)
 
 **일정** : 2026.06 ~ 2026.08   
 **기술 스택** : Java 21, Spring Boot 4.1, Spring Security 7.1, Spring Data JPA, MySQL, AWS S3 (SDK v2), Docker, GitHub Actions, Nginx, Swagger(Springdoc), Prometheus, Grafana, Loki, Tempo   
@@ -51,7 +55,7 @@ API 설계 · 인증/보안 · 관측 가능성(Observability) · CI/CD까지 �
 
 ---
 
-### 🕸️ [ UMC Product Web ] 대학 연합 IT 동아리 리크루팅 · 데모데이 매칭 플랫폼
+### 🕸️ [[ UMC Product Web ] 대학 연합 IT 동아리 리크루팅 · 데모데이 매칭 플랫폼](https://github.com/UMC-PRODUCT/umc-product-web-v2)
 
 **일정** : 2026.04 ~ 2026.08   
 **기술 스택** : React 19, TypeScript, Vite, TanStack Query, TanStack Router, Zustand, React Hook Form, Zod, Tailwind CSS, shadcn/ui, dnd-kit, Motion, AWS Amplify   
@@ -72,7 +76,7 @@ API 설계 · 인증/보안 · 관측 가능성(Observability) · CI/CD까지 �
 
 ---
 
-### 🌳 [ 살아보니 ] 자취생 루틴 기록 & 커뮤니티 웹 서비스
+### 🌳 [[ 살아보니 ] 자취생 루틴 기록 & 커뮤니티 웹 서비스](https://github.com/umc-9th-scorpio-project-lived/project-FE)
 
 **일정** : 2025.12 ~ 2026.02   
 **기술 스택** : React, TypeScript, Tailwind CSS, TanStack Query, Framer Motion, Axios, Vite, Vercel   
@@ -86,18 +90,24 @@ API 설계 · 인증/보안 · 관측 가능성(Observability) · CI/CD까지 �
 - 친구 검색 · 신청 · 수락 · 삭제 및 친구 루틴나무/아카이브 조회 API를 연동하고 라우팅을 구성하여 소셜 기능 완성
 - 루틴나무 메인 페이지 및 마이페이지 전체 퍼블리싱, Framer Motion 기반 인터랙션과 공용 모달(로그아웃 · 공개설정 · 차단해제 · 회원탈퇴) 컴포넌트 구현
 
+---
+
 ## 🎓 Education
 
-**Dongguk University**
+**동국대학교 서울캠퍼스** (Dongguk University, Seoul, South Korea)
 
 - **전공**: 컴퓨터공학전공
 - **기간**: 2021.03 ~ 2027.08 (학사 졸업 예정)
+
+---
 
 ## 📚 Activities
 
 - **UMC (University MakeUs Challenge) 9th**: Web Challenger | _2025.09 ~ 2026.02_
 - **UMC (University MakeUs Challenge) 10th**: Spring Boot Challe nger | _2026.03 ~ 2026.08_
 - **UMC (University MakeUs Challenge) 10th**: Product Team Web Part | _2026.03 ~ 2026.08_
+
+---
 
 ## 💻 Skills
 
@@ -144,12 +154,12 @@ API 설계 · 인증/보안 · 관측 가능성(Observability) · CI/CD까지 �
   <img src="https://img.shields.io/badge/Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white" />&nbsp
 </div>
 
-<h2 align="left">👀 GitHub Stats 👀</h2>
+<h2 align="left">GitHub Stats</h2>
 <div align="left">
   <img src="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=OCJune&theme=dracula" />
 </div>
 
-<h2 align="left">📫 Contact 📫</h2>
+<h2 align="left">Contact</h2>
 <div align="left">
   <a href="mailto:cjbormk11@gmail.com">
     <img src="https://img.shields.io/badge/cjbormk11@gmail.com-D14836?style=for-the-badge&logo=gmail&logoColor=white"/>&nbsp
