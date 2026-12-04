@@ -41,7 +41,7 @@ Spring Boot 기반 **서버 개발**과 React · Next.js 기반 **웹 프론트�
 **서비스** : 받는 사람이 원하는 선물을 공유하면 친구들이 링크로 참여해 금액과 마음을 함께 모으는 선물 펀딩 서비스   
 
 - **[관측성]** 로그 · 메트릭 · 트레이스가 따로 있어 장애 원인을 한 번에 따라갈 수 없던 문제를 Prometheus + Loki + Tempo 연동과 Logback MDC `traceId` 주입으로 해결, Grafana에서 로그와 트레이스를 오가며 보는 3-Pillar 관측 환경 구축 ([#159](https://github.com/UMC-toget/BE/pull/159), [#164](https://github.com/UMC-toget/BE/pull/164))
-- **[계좌 은행 추론]** 11~14자리 계좌번호 입력 시 **7~9개 은행이 한꺼번에 추천되던 문제**를 22개 은행 규칙을 선언적 테이블로 바꾸고 신뢰도(HIGH/LOW) 필터링을 넣어 **단일 은행 추론**으로 개선, KFTC 계좌 템플릿 · 과목코드 검증을 Java로 이식하고 정밀도 테스트 추가 ([#115](https://github.com/UMC-toget/BE/pull/115), [#122](https://github.com/UMC-toget/BE/pull/122), [#136](https://github.com/UMC-toget/BE/pull/136))
+- **[계좌 은행 추론]** 11-14자리 계좌번호 입력 시 7-9개 은행이 한꺼번에 추천되던 문제를 22개 은행 규칙을 선언적 테이블로 바꾸고 신뢰도(HIGH/LOW) 필터링을 넣어 **단일 은행 추론**으로 개선, KFTC 계좌 템플릿 · 과목코드 검증을 Java로 이식하고 정밀도 테스트 추가 ([#115](https://github.com/UMC-toget/BE/pull/115), [#122](https://github.com/UMC-toget/BE/pull/122), [#136](https://github.com/UMC-toget/BE/pull/136))
 - **[부하 테스트 데이터]** 부하 테스트에 쓸 대량 데이터가 없던 문제를 `JdbcTemplate` Batch Insert Runner로 해결, 19개 테이블에 FK 무결성을 지키며 **최대 100만 건을 중복 없이** 주입 ([#138](https://github.com/UMC-toget/BE/pull/138), [#142](https://github.com/UMC-toget/BE/pull/142))
 - **[목록 조회]** 내 선물 목록에 후기 작성 여부를 붙일 때 펀딩마다 조회하면 생기는 N+1 문제를 IN 절 배치 조회 1회로 해결 ([#114](https://github.com/UMC-toget/BE/pull/114))
 - **[에러 응답]** 전역 예외 처리기가 내부 예외 메시지를 그대로 내보내고 모든 무결성 오류를 409로 돌려주던 문제를, 메시지 차단과 유니크 제약 위반만 409로 분리하는 방식으로 수정하고 테스트 추가 ([#26](https://github.com/UMC-toget/BE/pull/26), [#98](https://github.com/UMC-toget/BE/pull/98))
