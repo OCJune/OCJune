@@ -16,7 +16,7 @@ Spring Boot 기반 **서버 개발**과 React · Next.js 기반 **웹 프론트�
 
 ## 🛠 Projects
 
-### 💌 [[ Heather & Owen ] 노션으로 관리하는 한/영 모바일 청첩장](https://github.com/OCJune/heather-owen-invitation)
+### 💌 [노션으로 관리하는 한/영 모바일 청첩장](https://github.com/OCJune/heather-owen-invitation)
 
 **일정** : 2026.10 ~ 2026.11   
 **기술 스택** : Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4, TanStack Query, Notion API, Cloudinary, Vercel   
