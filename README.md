@@ -6,22 +6,33 @@
 
 ---
 
-## 👋 Introduction
+## 🚀 About
 
-- **Spring Boot 백엔드**: 소셜 선물 펀딩 서비스 [투겟](https://github.com/UMC-toget/BE)의 백엔드 4인 중 한 명으로 PR 36개를 머지했고, v1.0.0 배포와 Prometheus · Loki · Tempo 관측 환경 구축([#164](https://github.com/UMC-toget/BE/pull/164))을 맡았습니다.
-- **React 프론트엔드**: 12인 팀 [UMC Product Web](https://github.com/UMC-PRODUCT/umc-product-web-v2)에서 전체 PR 398개 중 72개를 머지했고, 리크루팅 관리자 기능을 운영 배포([#812](https://github.com/UMC-PRODUCT/umc-product-web-v2/pull/812))까지 진행했습니다.
-- **혼자 끝까지 만든 경험**: [모바일 청첩장](https://github.com/OCJune/heather-owen-invitation)을 Figma 디자인 구현부터 노션 DB 연동, Vercel 배포까지 혼자 만들었습니다.
-- **작업 기록 방식**: 이슈 → 브랜치 → PR 순서로 작업하고, PR에 원인 · 해결 · 확인한 범위와 확인하지 못한 범위를 남깁니다. ([예시 PR](https://github.com/OCJune/heather-owen-invitation/pull/8))
-
-| 항목 | 내용 |
-| --- | --- |
-| 경력 | 신입 · 2027년 8월 졸업 예정 |
-| 프로젝트 | 팀 프로젝트 3개 (UMC 9 · 10기) + 1인 프로젝트 1개 |
-| 주 사용 기술 | Java · Spring Boot / TypeScript · React · Next.js |
+Spring Boot 기반 **서버 개발**과 React · Next.js 기반 **웹 프론트엔드**를 모두 해 왔습니다.   
+서버에서는 REST API 설계, Spring Security 인증 설정, S3 이미지 업로드, Docker · GitHub Actions 자동 배포, Prometheus · Loki · Tempo 모니터링 환경 구축을 맡았고,   
+프론트엔드에서는 권한별 화면 분기, TanStack Query 캐싱 설계, 노션 API 연동을 맡았습니다.   
+기능을 만드는 데서 끝내지 않고, 배포 자동화와 모니터링처럼 서비스가 실제로 굴러가는 구간까지 직접 구축해 왔습니다.
 
 ---
 
 ## 🛠 Projects
+
+### 💌 [[ Heather & Owen ] 노션으로 관리하는 한/영 모바일 청첩장](https://github.com/OCJune/heather-owen-invitation)
+
+**일정** : 2026.10 ~ 2026.11   
+**기술 스택** : Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4, TanStack Query, Notion API, Cloudinary, Vercel, Figma   
+**참여 인원** : 1인 (개발 · 배포) · 이슈 8개, PR 8개   
+**서비스** : 사진첩 · 오시는 길 · 참석 의사 · 방명록 · 계좌 안내 · 배경음악을 담은 한국어/영어 모바일 청첩장. 신랑 · 신부가 노션에서 사진과 계좌, 방명록을 바로 관리   
+
+- **[사진 호스팅]** 노션 파일 주소가 1시간 뒤 만료돼 청첩장 사진이 깨지는 문제를, 사진을 읽을 때 Cloudinary로 복사하고 그 주소를 노션에 기록해 해결, 바뀌지 않은 사진은 다시 올리지 않도록 처리 ([#8](https://github.com/OCJune/heather-owen-invitation/pull/8))
+- **[캐시]** 방문마다 노션 API를 부르지 않도록 `unstable_cache` + 태그로 캐시하고, 방명록 작성 · 삭제와 노션 웹훅(서명 검증) 수신 시 `revalidateTag`로 갱신
+- **[글꼴 로딩]** `next/font`로 Noto Sans/Serif KR을 불러오면 조각 파일 수백 개를 내려받다 시간 초과로 개발 서버 페이지가 깨지던 문제를 `@fontsource` 패키지로 바꿔 해결 ([#3](https://github.com/OCJune/heather-owen-invitation/pull/3))
+- **[브라우저 제약]** 소리 있는 자동 재생이 막히는 환경에서 첫 터치 때 재생하고 탭 전환 시 멈추도록 처리, 공유 창이 없는 환경에서는 링크 복사와 토스트로 안내, 티맵 미설치 시 스토어로 이동 ([#16](https://github.com/OCJune/heather-owen-invitation/pull/16), [#13](https://github.com/OCJune/heather-owen-invitation/pull/13), [#14](https://github.com/OCJune/heather-owen-invitation/pull/14))
+- Figma 디자인 토큰(색 43개, 텍스트 스타일 34개)을 코드로 선언하고 Tailwind 기본 팔레트를 꺼서 토큰에 없는 색을 쓸 수 없게 함, 공용 UI 컴포넌트 구현
+- KO/EN 다국어 경로(한국어 문구 사전 기준 타입 검사로 영어 문구 누락을 빌드에서 차단), 무한 스크롤 사진첩, 방명록 비밀번호 해시 저장
+- 노션 연동 전에는 예시 데이터를 각 기능의 `api/` 파일에만 두어, 연동할 때 화면 코드를 고치지 않고 이 파일만 교체
+
+---
 
 ### 🎁 [[ 투겟 (ToGet) ] 소셜 선물 펀딩 플랫폼 백엔드](https://github.com/UMC-toget/BE)
 
@@ -56,23 +67,6 @@
 - 모집 인원(TO) 설정 구현: PM : Design : PE = 1 : 1 : 5 비율 자동 배정, 수동 수정과 지부 정원 초과 검증 ([#638](https://github.com/UMC-PRODUCT/umc-product-web-v2/pull/638), [#677](https://github.com/UMC-PRODUCT/umc-product-web-v2/pull/677))
 - 이메일 기반 회원가입 API 연동, 단계별로 흩어진 OAuth 회원가입을 `FormProvider` + Zod 스키마 하나로 통합, 공지사항 CRUD · 권한별 화면 분기 · 마크다운 렌더링 구현 ([#186](https://github.com/UMC-PRODUCT/umc-product-web-v2/pull/186), [#209](https://github.com/UMC-PRODUCT/umc-product-web-v2/pull/209), [#88](https://github.com/UMC-PRODUCT/umc-product-web-v2/pull/88))
 - 프로젝트 필터 상태 URL 동기화, 7개 컴포넌트에 흩어진 외부 클릭 감지 로직을 `useClickOutside` 훅 하나로 통합
-
----
-
-### 💌 [[ Heather & Owen ] 노션으로 관리하는 한/영 모바일 청첩장](https://github.com/OCJune/heather-owen-invitation)
-
-**일정** : 2026.10 ~ 2026.11   
-**기술 스택** : Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4, TanStack Query, Notion API, Cloudinary, Vercel, Figma   
-**참여 인원** : 1인 (개발 · 배포) · 이슈 8개, PR 8개   
-**서비스** : 사진첩 · 오시는 길 · 참석 의사 · 방명록 · 계좌 안내 · 배경음악을 담은 한국어/영어 모바일 청첩장. 신랑 · 신부가 노션에서 사진과 계좌, 방명록을 바로 관리   
-
-- **[사진 호스팅]** 노션 파일 주소가 1시간 뒤 만료돼 청첩장 사진이 깨지는 문제를, 사진을 읽을 때 Cloudinary로 복사하고 그 주소를 노션에 기록해 해결, 바뀌지 않은 사진은 다시 올리지 않도록 처리 ([#8](https://github.com/OCJune/heather-owen-invitation/pull/8))
-- **[캐시]** 방문마다 노션 API를 부르지 않도록 `unstable_cache` + 태그로 캐시하고, 방명록 작성 · 삭제와 노션 웹훅(서명 검증) 수신 시 `revalidateTag`로 갱신
-- **[글꼴 로딩]** `next/font`로 Noto Sans/Serif KR을 불러오면 조각 파일 수백 개를 내려받다 시간 초과로 개발 서버 페이지가 깨지던 문제를 `@fontsource` 패키지로 바꿔 해결 ([#3](https://github.com/OCJune/heather-owen-invitation/pull/3))
-- **[브라우저 제약]** 소리 있는 자동 재생이 막히는 환경에서 첫 터치 때 재생하고 탭 전환 시 멈추도록 처리, 공유 창이 없는 환경에서는 링크 복사와 토스트로 안내, 티맵 미설치 시 스토어로 이동 ([#16](https://github.com/OCJune/heather-owen-invitation/pull/16), [#13](https://github.com/OCJune/heather-owen-invitation/pull/13), [#14](https://github.com/OCJune/heather-owen-invitation/pull/14))
-- Figma 디자인 토큰(색 43개, 텍스트 스타일 34개)을 코드로 선언하고 Tailwind 기본 팔레트를 꺼서 토큰에 없는 색을 쓸 수 없게 함, 공용 UI 컴포넌트 구현
-- KO/EN 다국어 경로(한국어 문구 사전 기준 타입 검사로 영어 문구 누락을 빌드에서 차단), 무한 스크롤 사진첩, 방명록 비밀번호 해시 저장
-- 노션 연동 전에는 예시 데이터를 각 기능의 `api/` 파일에만 두어, 연동할 때 화면 코드를 고치지 않고 이 파일만 교체
 
 ---
 
