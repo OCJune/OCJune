@@ -9,8 +9,7 @@
 ## 🚀 About
 
 Spring Boot 기반 **서버 개발**과 React · Next.js 기반 **웹 프론트엔드**를 모두 해 왔습니다.   
-서버에서는 REST API 설계, Spring Security 인증 설정, S3 이미지 업로드, Docker · GitHub Actions 자동 배포, Prometheus · Loki · Tempo 모니터링 환경 구축을 맡았고,   
-프론트엔드에서는 권한별 화면 분기, TanStack Query 캐싱 설계, 노션 API 연동을 맡았습니다.   
+서버에서는 REST API 설계, Spring Security 인증 설정, S3 이미지 업로드, Docker · GitHub Actions 자동 배포, Prometheus · Loki · Tempo 모니터링 환경 구축을 맡았고, 프론트엔드에서는 권한별 화면 분기, TanStack Query 캐싱 설계, 노션 API 연동을 맡았습니다.   
 기능을 만드는 데서 끝내지 않고, 배포 자동화와 모니터링처럼 서비스가 실제로 굴러가는 구간까지 직접 구축해 왔습니다.
 
 ---
@@ -20,9 +19,9 @@ Spring Boot 기반 **서버 개발**과 React · Next.js 기반 **웹 프론트�
 ### 💌 [[ Heather & Owen ] 노션으로 관리하는 한/영 모바일 청첩장](https://github.com/OCJune/heather-owen-invitation)
 
 **일정** : 2026.10 ~ 2026.11   
-**기술 스택** : Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4, TanStack Query, Notion API, Cloudinary, Vercel, Figma   
-**참여 인원** : 1인 (개발 · 배포) · 이슈 8개, PR 8개   
-**서비스** : 사진첩 · 오시는 길 · 참석 의사 · 방명록 · 계좌 안내 · 배경음악을 담은 한국어/영어 모바일 청첩장. 신랑 · 신부가 노션에서 사진과 계좌, 방명록을 바로 관리   
+**기술 스택** : Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4, TanStack Query, Notion API, Cloudinary, Vercel   
+**참여 인원** : 1인 (개발 · 배포)   
+**서비스** : 배경음악을 담은 한국어/영어 모바일 청첩장. 신랑&신부가 노션에서 사진과 계좌, 방명록을 바로 관리   
 
 - **[사진 호스팅]** 노션 파일 주소가 1시간 뒤 만료돼 청첩장 사진이 깨지는 문제를, 사진을 읽을 때 Cloudinary로 복사하고 그 주소를 노션에 기록해 해결, 바뀌지 않은 사진은 다시 올리지 않도록 처리 ([#8](https://github.com/OCJune/heather-owen-invitation/pull/8))
 - **[캐시]** 방문마다 노션 API를 부르지 않도록 `unstable_cache` + 태그로 캐시하고, 방명록 작성 · 삭제와 노션 웹훅(서명 검증) 수신 시 `revalidateTag`로 갱신
@@ -38,7 +37,7 @@ Spring Boot 기반 **서버 개발**과 React · Next.js 기반 **웹 프론트�
 
 **일정** : 2026.06 ~ 2026.08   
 **기술 스택** : Java 21, Spring Boot 4.1, Spring Security, Spring Data JPA, MySQL, AWS S3 (SDK v2), Docker, GitHub Actions, Nginx, Prometheus, Grafana, Loki, Tempo   
-**참여 인원** : 8인 (백엔드 4인) · 내 PR 36개 / 전체 87개   
+**참여 인원** : 8인 (백엔드 4인)   
 **서비스** : 받는 사람이 원하는 선물을 공유하면 친구들이 링크로 참여해 금액과 마음을 함께 모으는 선물 펀딩 서비스   
 
 - **[관측성]** 로그 · 메트릭 · 트레이스가 따로 있어 장애 원인을 한 번에 따라갈 수 없던 문제를 Prometheus + Loki + Tempo 연동과 Logback MDC `traceId` 주입으로 해결, Grafana에서 로그와 트레이스를 오가며 보는 3-Pillar 관측 환경 구축 ([#159](https://github.com/UMC-toget/BE/pull/159), [#164](https://github.com/UMC-toget/BE/pull/164))
@@ -56,7 +55,7 @@ Spring Boot 기반 **서버 개발**과 React · Next.js 기반 **웹 프론트�
 
 **일정** : 2026.04 ~ 2026.08   
 **기술 스택** : React 19, TypeScript, Vite, TanStack Query, TanStack Router, Zustand, React Hook Form, Zod, Tailwind CSS, dnd-kit, AWS Amplify   
-**참여 인원** : 12인 (프론트엔드 4인) · 내 PR 72개 / 전체 398개   
+**참여 인원** : 12인 (프론트엔드 4인)   
 **서비스** : 모집 공고 등록부터 지원 · 평가 · 팀 매칭 · 활동 관리까지 동아리 리크루팅 과정을 잇는 웹 플랫폼   
 
 - **[팀 매칭]** PM이 1 · 2차 매칭 기간에도 지원서 합격/불합격을 바꿀 수 없던 버그의 원인이 현재 차수를 누적 통계의 최댓값으로 계산해 **항상 3차로 판단**하는 로직임을 찾고, 소속 지부의 매칭 차수 API로 실제 진행 차수를 계산하도록 수정 ([#488](https://github.com/UMC-PRODUCT/umc-product-web-v2/pull/488))
@@ -74,7 +73,7 @@ Spring Boot 기반 **서버 개발**과 React · Next.js 기반 **웹 프론트�
 
 **일정** : 2025.12 ~ 2026.02   
 **기술 스택** : React, TypeScript, Tailwind CSS, TanStack Query, Framer Motion, Axios, Vite, Vercel   
-**참여 인원** : 8인 (프론트엔드 4인) · 내 PR 6개 / 전체 81개   
+**참여 인원** : 8인 (프론트엔드 4인)   
 **서비스** : 일상을 루틴으로 기록하면 '루틴나무'에 열매가 맺히고, 통계와 친구 공유로 습관 형성을 돕는 모바일 웹 서비스   
 
 - **[서버 상태]** 통계 · 트래커 화면이 API 응답 상태를 직접 들고 있던 구조를 TanStack Query로 옮겨 서버 상태를 분리하고, 루틴나무 모아보기에 `useInfiniteQuery` 무한 스크롤 적용 ([#23](https://github.com/umc-9th-scorpio-project-lived/project-FE/pull/23))
